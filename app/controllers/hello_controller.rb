@@ -1,7 +1,13 @@
 class HelloController < ApplicationController
   def index
-    @msg = "Hello, Index page"
-    render "hello/index"
+    @msg = "初期コンテンツ"
+    @content = "これは初期のコンテンツです。"
+  end
+
+  def refresh
+    @msg = "更新されたコンテンツ"
+    @content = "これは更新されたコンテンツです！"
+    render :index if turbo_frame_request?
   end
 
   def other

@@ -15,4 +15,5 @@ Rails.application.routes.draw do
   get "hello", to: "hello#index"
   get "hello/index"
   get "hello/other"
+  get "hello/refresh", to: "hello#refresh"
 end

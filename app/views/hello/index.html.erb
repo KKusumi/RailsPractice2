@@ -1,12 +1,5 @@
-<p><%= @msg %></p>
-<ul>
-  <li>
-    <%= link_to "通常の遷移", hello_other_path, data: { turbo: false } %>
-  </li>
-  <li>
-    <%= link_to "Turboの遷移", hello_other_path, data: { turbo: true } %>
-  </li>
-  <li>
-    <%= link_to "Back", hello_index_path %>
-  </li>
-</ul>
+<p class="fs-5"><%= @msg %></p>
+<%= turbo_frame_tag "my_content_frame" do %>
+  <p><%= @content %></p>
+  <%= link_to "コンテンツを更新", hello_refresh_path %>
+<% end%>
