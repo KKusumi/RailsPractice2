@@ -1,0 +1,15 @@
+<%# createアクションで使用されるTurbo Streamsのテンプレート %>
+<%= turbo_stream.append "messages" do %>
+  <%= render partial: "message", locals: { message_content: params[:content] } %>
+<% end %>
+<%= turbo_stream.replace "message_form" do %>
+  <form action="/hello" method="post">
+    <div>
+      <label for="content">メッセージ：</label>
+      <input type="text" id="content" name="content">
+    </div>
+    <div>
+      <button type="submit">送信</button>
+    </div>
+  </form>
+<% end %>

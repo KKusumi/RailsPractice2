@@ -1,7 +1,28 @@
 class HelloController < ApplicationController
+  @@messages = []
+
   def index
-    @msg = "初期コンテンツ"
-    @content = "これは初期のコンテンツです。"
+    @msg = "Stream Sample"
+    @messages = @@messages
+  end
+
+  def create
+    content = params[:content]
+
+    if content.present?
+      @@messages << content
+      respond_to do |format|
+        # 暗黙でcreate.turbo_stream.erbが起動される。
+        # やっていることは
+        # format.turbo_stream { render :create }
+        # と同じ
+        format.turbo_stream
+        format.html { redirect_to "/hello" }
+      end
+    else
+      @messages = @@messages
+      render :index, status: :unprocessable_entity
+    end
   end
 
   def refresh
