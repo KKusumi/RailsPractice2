@@ -1,18 +1,9 @@
-<p><%= @msg %></p>
-<hr/>
-<ul id="messages">
-  <%= render partial: "message", collection: @messages, as: :message_content %>
-</ul>
-<hr/>
-<p>新しいメッセージを投稿</p>
-<div id="message_form">
-  <form action="/hello" method="post">
-    <div>
-      <label for="content">メッセージ</label>
-      <input type="text" id="content" name="content">
-    </div>
-    <div>
-      <button type="submit">送信</button>
-    </div>
-  </form>
+<div data-controller="hello">
+  <!-- data-Controller名-targetにoutputというidを指定しておいてhello_controller.js側から使えるようにする -->
+  <div data-hello-target="output" class="fs-4"></div>
+  <input type ="number" data-action="change->hello#update" value="100">
+  <!-- クリックアクションにhello#doitという機能を割り当てている -->
+  <button data-action="click->hello#doit">
+    Do It!
+  </button>
 </div>

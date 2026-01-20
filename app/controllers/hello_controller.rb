@@ -2,8 +2,7 @@ class HelloController < ApplicationController
   @@messages = []
 
   def index
-    @msg = "Stream Sample"
-    @messages = @@messages
+    @msg = "Stimulus Sample"
   end
 
   def create
