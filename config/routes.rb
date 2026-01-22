@@ -21,4 +21,8 @@ Rails.application.routes.draw do
   get "hello/refresh", to: "hello#refresh"
 
   post "hello", to: "hello#create"
+
+  resources :posts, controller: "blogs" do
+    resources :comments, only: [:create]
+  end
 end

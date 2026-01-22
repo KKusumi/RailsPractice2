@@ -1,0 +1,19 @@
+<div data-controller="character-count" id="new_comment_form_<%= post.id %>" class="mb-4">
+  <%= form_with model: [post, comment], id: "new_comment_form_#{post.id}_actual", data: { turbo_stream: true } do |form| %>
+    <% if comment.errors.any? %>
+      <div style="color: red; margin-bottom: 10px;">
+        <%= comment.errors.full_messages.to_sentence %>
+      </div>
+    <% end %>
+    <div class="field">
+      <%= form.label :content, class:"form-label" %>
+      <%= form.text_area :content, maxlength: "100", class: "form-control", data: { character_count_target: "source"} %>
+      <div class="text-end">
+        <span data-character-count-target="display"></span>
+      </div>
+    </div>
+    <div class="actions, mt-2">
+      <%= form.submit "投稿する" %>
+    </div>
+  <% end %>
+</div>

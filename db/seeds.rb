@@ -7,3 +7,6 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+Post.create(title: "テスト1_title", content: "テスト1_content")
+Post.create(title: "テスト2_title", content: "テスト2_content")
+Post.create(title: "テスト3_title", content: "テスト3_content")

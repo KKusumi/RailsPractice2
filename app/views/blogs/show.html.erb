@@ -1,2 +1,13 @@
-<h1>Blogs#show</h1>
-<p>Find me in app/views/blogs/show.html.erb</p>
+<h1 class="dislay-5 text-primary text-center">mini blog</h1>
+<h2 class="fs-4"><%= @post.title %></h2>
+<p><%= simple_format(@post.content) %></p>
+<hr/>
+<h3 class="fs-5">※コメント</h3>
+<div id="comments_list_<%= @post.id %>">
+  <%= render @comments %>
+</div>
+<h3 class="fs-5">コメント投稿</h3>
+<div id="new_comment_form_<%= @post.id %>">
+  <%= render "comments/form", post: @post, comment: @comment %>
+</div>
+<%= link_to "トップに戻る", posts_path %>

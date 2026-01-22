@@ -1,2 +1,35 @@
-<h1>Blogs#new</h1>
-<p>Find me in app/views/blogs/new.html.erb</p>
+<h1 class="display-5 text-primary text-center">mini blog</h1>
+<h2 class="fs-4">新規記事作成</h2>
+<%# 新規記事作成フォーム %>
+<div data-controller="character-count" id ="new_post_form">
+  <%= form_with model: @post, url: posts_path do |form| %>
+    <% if @post.errors.any? %>
+      <div id="error_explanation">
+        <h2>
+          <%= pluralize(@post.errors.count, "error") %>この投稿は保存されませんでした。
+        </h2>
+        <ul>
+          <% @post.errors.each do |error| %>
+            <li><%= error.full_message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+    <div class="field">
+      <%= form.label :title, class:"form-label" %><br/>
+      <%= form.text_field :title, class:"form-control" %><br/>
+    </div>
+    <div class="field">
+      <%= form.label :content, class:"form-label" %><br/>
+      <%= form.text_area :content, class:"form-control", ros:5, data: { character_count_target: "source"} %><br/>
+    </div>
+    <div class="text-end">
+      <span data-character-count-target="display"></span>
+    </div>
+    <div class="actions, mt-2">
+      <%= form.submit "投稿する" %>
+    </div>
+  <% end %>
+</div>
+<hr/>
+<%= link_to "トップに戻る", posts_path %>
