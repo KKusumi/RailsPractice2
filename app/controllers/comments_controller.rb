@@ -6,7 +6,7 @@ class CommentsController < ApplicationController
     if @comment.save
       render turbo_stream: turbo_stream.append(
         "comments_list_#{@post.id}",
-        artial: "comments/comment",
+        partial: "comments/comment",
         locals: { comment: @comment },
       )
     else
