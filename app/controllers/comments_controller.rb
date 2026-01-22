@@ -5,13 +5,15 @@ class CommentsController < ApplicationController
 
     if @comment.save
       render turbo_stream: turbo_stream.append(
-        "comments_list_#{@post.id}", partial: "comments/comment",
-                                     locals: { comment: @comment },
+        "comments_list_#{@post.id}",
+        artial: "comments/comment",
+        locals: { comment: @comment },
       )
     else
       render turbo_stream: turbo_stream.replace(
-        "new_comment_form_#{@post.id}", partial: "comments/form",
-                                        locals: { post: @post, comment: @comment },
+        "new_comment_form_#{@post.id}",
+        partial: "comments/form",
+        locals: { post: @post, comment: @comment },
       )
     end
   end
