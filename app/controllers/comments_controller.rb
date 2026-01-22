@@ -9,7 +9,7 @@ class CommentsController < ApplicationController
                                      locals: { comment: @comment },
       )
     else
-      render turbo_stream: trubo_stream.replace(
+      render turbo_stream: turbo_stream.replace(
         "new_comment_form_#{@post.id}", partial: "comments/form",
                                         locals: { post: @post, comment: @comment },
       )
