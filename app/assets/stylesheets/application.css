@@ -8,3 +8,12 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+body {
+    color: darkgray;
+    font-size: 28px
+}
+
+h1 {
+    color: darkgray;
+    margin: 25px 0px;
+}
