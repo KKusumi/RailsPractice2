@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  resource :session
+  resources :passwords, param: :token
   get "blogs/index"
   get "blogs/show"
   get "blogs/new"
