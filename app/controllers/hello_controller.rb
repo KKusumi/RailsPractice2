@@ -1,37 +1,15 @@
 class HelloController < ApplicationController
-  @@messages = []
+  layout "hello"
+  http_basic_authenticate_with name: "admin", password: "hoge"
+
+  def initialize
+    super
+    @header = "Hello page"
+    @footer = "copyright SYODA-Tuyano 2025"
+    @title = "Authenticate Sample"
+  end
 
   def index
-    @msg = "Stimulus Sample"
-  end
-
-  def create
-    content = params[:content]
-
-    if content.present?
-      @@messages << content
-      respond_to do |format|
-        # 暗黙でcreate.turbo_stream.erbが起動される。
-        # やっていることは
-        # format.turbo_stream { render :create }
-        # と同じ
-        format.turbo_stream
-        format.html { redirect_to "/hello" }
-      end
-    else
-      @messages = @@messages
-      render :index, status: :unprocessable_entity
-    end
-  end
-
-  def refresh
-    @msg = "更新されたコンテンツ"
-    @content = "これは更新されたコンテンツです！"
-    render :index if turbo_frame_request?
-  end
-
-  def other
-    @msg = "This is other page?"
-    render "hello/index"
+    @msg = "このページはログインすると表示されます。"
   end
 end
