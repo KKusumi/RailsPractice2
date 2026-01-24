@@ -27,4 +27,6 @@ Rails.application.routes.draw do
   resources :posts, controller: "blogs" do
     resources :comments, only: [:create]
   end
+
+  root "hello#index"
 end

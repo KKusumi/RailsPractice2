@@ -1,13 +1,6 @@
 class HelloController < ApplicationController
   layout "hello"
-  before_action :authenticate
-
-  USERS = {
-    "admin" => "hoge",
-    "taro" => "yamada",
-    "hanako" => "flower",
-    "sachiko" => "sakura",
-  }
+  allow_unauthenticated_access onl: [:index]
 
   def initialize
     super
@@ -17,14 +10,16 @@ class HelloController < ApplicationController
   end
 
   def index
-    @msg = "このページはログインすると表示されます。"
+    # authenticated?で、ログインしていればそのSessionインスタンスが得られ、していなければnilが返される
+    if authenticated?
+      @msg = "ログインしています。"
+    else
+      @msg = "このページはログイン不要です。"
+    end
   end
 
-  private
-
-  def authenticate
-    authenticate_or_request_with_http_basic do |username, password|
-      USERS[username] == password
-    end
+  def other
+    @msg = "このページはログイン必須です。"
+    render "hello/index"
   end
 end
