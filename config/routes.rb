@@ -31,4 +31,5 @@ Rails.application.routes.draw do
   end
 
   root "hello#index"
+  # root "board_messages#index"
 end
