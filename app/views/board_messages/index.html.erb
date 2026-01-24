@@ -1,16 +1,31 @@
-<p style="color: green"><%= notice %></p>
-
-<% content_for :title, "Board messages" %>
-
-<h1>Board messages</h1>
-
-<div id="board_messages">
-  <% @board_messages.each do |board_message| %>
-    <%= render board_message %>
-    <p>
-      <%= link_to "Show this board message", board_message %>
-    </p>
-  <% end %>
+<p id="notice"><%= notice %></p>
+<h1 class="display-4 text-primary">Message Board</h1>
+<h5>
+  <%= link_to @board_user.nickname, controller: :board_users, action: :show, id:@current_account.id %>
+  (<%= @current_account.email_address %>)
+</h5>
+<%= render "form", board_message: @board_message %>
+<hr/>
+<h2 class="h4">※Posted Messages.</h2>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Content</th>
+      <th width="200px">User</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @board_messages.each do |board_message| %>
+      <tr>
+        <td><%= board_message.content %></td>
+        <td><%= link_to board_message.board_user.nickname, controller: :board_users, action: :show, id: board_message.board_user.user_id %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+<br>
+<div class="d-flex justify-content-center">
+  <%= will_paginate @board_messages, previous_label: "前へ", next_label: "次へ" %>
 </div>
-
-<%= link_to "New board message", new_board_message_path %>
+<%= button_to "Log out", session_path, method: :delete, class: "btn btn-link" if authenticated? %>
+<hr/>

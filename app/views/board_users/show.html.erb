@@ -1,10 +1,27 @@
-<p style="color: green"><%= notice %></p>
-
-<%= render @board_user %>
-
-<div>
-  <%= link_to "Edit this board user", edit_board_user_path(@board_user) %> |
-  <%= link_to "Back to board users", board_users_path %>
-
-  <%= button_to "Destroy this board user", @board_user, method: :delete %>
-</div>
+<h1 class="display-4 text-primary">
+  "<%= @board_user.nickname %>"
+</h1>
+<table class="table">
+  <tr>
+    <th>Nickname</th>
+    <td><%= @board_user.nickname %></td>
+  </tr>
+  <tr>
+    <th>User ID</th>
+    <td><%= @board_user.user_id %></td>
+  </tr>
+  <tr>
+    <th>Created at</th>
+    <td><%= @board_user.created_at %></td>
+  </tr>
+  <tr>
+    <th>Memo</th>
+    <td><%= @board_user.memo %></td>
+  </tr>
+</table>
+<hr/>
+<%= link_to "Back", controller: :board_messages %>
+<% if @current_account.id == @board_user.user_id %>
+  <%= link_to "Edit >>", controller: :board_users, action: :edit %>
+<% end %>
+<hr/>
