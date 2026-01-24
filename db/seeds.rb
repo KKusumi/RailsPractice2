@@ -10,3 +10,16 @@
 Post.create(title: "テスト1_title", content: "テスト1_content")
 Post.create(title: "テスト2_title", content: "テスト2_content")
 Post.create(title: "テスト3_title", content: "テスト3_content")
+
+Person.create(name: "テスト1_name", mail: "test@examle.com", age: 20)
+
+Message.create(message: "テスト1", person_id: 1)
+Message.create(message: "テスト2", person_id: 1)
+Message.create(message: "テスト3", person_id: 1)
+Message.create(message: "テスト4", person_id: 1)
+Message.create(message: "テスト5", person_id: 1)
+Message.create(message: "テスト6", person_id: 1)
+Message.create(message: "テスト7", person_id: 1)
+Message.create(message: "テスト8", person_id: 1)
+Message.create(message: "テスト9", person_id: 1)
+Message.create(message: "テスト10", person_id: 1)
