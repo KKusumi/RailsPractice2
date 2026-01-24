@@ -10,12 +10,8 @@ class HelloController < ApplicationController
   end
 
   def index
-    # authenticated?で、ログインしていればそのSessionインスタンスが得られ、していなければnilが返される
-    if authenticated?
-      @msg = "ログインしています。"
-    else
-      @msg = "このページはログイン不要です。"
-    end
+    @msg = "Messageの表示"
+    @messages = Message.paginate page: params[:page], per_page: 3
   end
 
   def other
