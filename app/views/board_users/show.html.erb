@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @board_user %>
+
+<div>
+  <%= link_to "Edit this board user", edit_board_user_path(@board_user) %> |
+  <%= link_to "Back to board users", board_users_path %>
+
+  <%= button_to "Destroy this board user", @board_user, method: :delete %>
+</div>
