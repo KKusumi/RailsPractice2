@@ -11,7 +11,7 @@ class HelloController < ApplicationController
 
   def index
     @msg = "Messageの表示"
-    @messages = Message.page(params[:page]).order("created_at DESC")
+    @messages = Message.where("person_id = #{params[:id]}").page(params[:page]).order("created_at DESC")
   end
 
   def other
