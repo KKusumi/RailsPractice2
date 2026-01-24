@@ -1,16 +1,9 @@
 <p class="fs-5"><%= @msg %></p>
-<%= link_to "Login", new_session_path unless authenticated? %>
-<%= button_to "Log out", session_path, method: :delete if authenticated? %>
-<% if authenticated? %>
-  <ul>
-    <li>
-      User: <%= authenticated?.user.email_address %>
-    </li>
-    <li>
-      Password: <%= authenticated?.user.password_digest %>
-    </li>
-    <li>
-      User-agent: <%= authenticated?.user_agent %>
-    </li>
-  </ul>
-<% end %>
+<div class="card p-3 mb-3">
+  <% @messages.each do |message| %>
+    <p>
+      <%= message.message %>(<%= message.person.name %>)
+    </p>
+  <% end %>
+</div>
+<%= will_paginate @messages %>
