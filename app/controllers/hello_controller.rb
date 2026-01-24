@@ -11,7 +11,7 @@ class HelloController < ApplicationController
 
   def index
     @msg = "Messageの表示"
-    @messages = Message.paginate page: params[:page], per_page: 3
+    @messages = Message.page(params[:page])
   end
 
   def other
