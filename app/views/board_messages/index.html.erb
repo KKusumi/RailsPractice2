@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Board messages" %>
+
+<h1>Board messages</h1>
+
+<div id="board_messages">
+  <% @board_messages.each do |board_message| %>
+    <%= render board_message %>
+    <p>
+      <%= link_to "Show this board message", board_message %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New board message", new_board_message_path %>
